@@ -113,6 +113,9 @@ Route::middleware(['auth', 'verified', 'active', 'can:access-admin'])->prefix('a
     Route::get('/users', [UsersController::class, 'index'])->name('users.index');
     Route::get('/activity', [ActivityController::class, 'index'])->name('activity.index');
 
+    Route::get('/support', [\App\Http\Controllers\Admin\SupportController::class, 'index'])->name('support.index');
+    Route::put('/support/{ticket}', [\App\Http\Controllers\Admin\SupportController::class, 'update'])->name('support.update');
+
     // Administrators only
     Route::middleware('can:manage-settings')->group(function (): void {
         Route::post('/users/{user}/suspend', [UsersController::class, 'suspend'])->name('users.suspend');
@@ -131,4 +134,5 @@ Route::view('/help', 'help')->name('help');
 Route::view('/guidelines', 'guidelines')->name('guidelines');
 
 // Just maps the URL to the Controller. Nothing else.
-Route::post('/support', [SupportController::class, 'store'])->name('support.store');
+Route::post('/support', [SupportController::class, 'store'])
+    ->middleware('throttle:support')->name('support.store');

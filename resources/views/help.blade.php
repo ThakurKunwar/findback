@@ -60,6 +60,15 @@
 
                         <form method="POST" action="{{ route('support.store') }}" class="space-y-4">
                             @csrf
+
+                            {{-- Honeypot: Hidden from humans --}}
+                            <div class="hidden" aria-hidden="true">
+                                <input type="text" name="website" tabindex="-1" autocomplete="off">
+                            </div>
+
+                            {{-- Time Trap: Record when the page rendered --}}
+                            <input type="hidden" name="rendered_at" value="{{ now()->timestamp }}">
+
                             <div class="grid gap-4 sm:grid-cols-2">
                                 <x-ui.input name="name" label="Your Name" :value="auth()->user()?->name" required />
                                 <x-ui.input name="email" type="email" label="Your Email" :value="auth()->user()?->email"

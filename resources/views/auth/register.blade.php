@@ -1,6 +1,12 @@
 <x-layouts.auth title="Create account" heading="Create your account" subheading="Free. It takes a minute.">
     <form method="POST" action="{{ route('register') }}" class="space-y-5">
         @csrf
+
+        {{-- The invinsible trap called honeypot --}}
+        <div class="hidden" aria-hidden="true">
+            <input type="text" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
         <x-ui.input name="name" label="Full name" :value="old('name')" required autofocus autocomplete="name" />
         <x-ui.input name="email" type="email" label="Email" :value="old('email')" required autocomplete="username"
             hint="Never shown publicly." />
