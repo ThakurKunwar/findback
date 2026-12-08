@@ -4,21 +4,27 @@ declare(strict_types=1);
 
 namespace App\Domain\Support\Actions;
 
+use App\Domain\Support\Models\SupportTicket;
+use App\Mail\SupportTicketMail;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 
 final readonly class SendSupportMessage
 {
-    public function __invoke(array $data): void
+    public function __invoke(array $data, string $ipAddress): void
     {
-        // In a real app, you'd use a Mailable class here.
-        // For now, we'll send a simple raw email to the admin.
+        // 1. Save to DB instantly
+        $ticket = SupportTicket::create([
+            'id' => (string) Str::ulid(),
+            'user_id' => Auth::id(),
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'message' => $data['message'],
+            'ip_address' => $ipAddress,
+        ]);
 
-        $adminEmail = config('mail.from.address'); // or your specific support email
-
-        Mail::raw("From: {$data['name']} ({$data['email']})\n\nMessage:\n{$data['message']}", function ($message) use ($adminEmail, $data) {
-            $message->to($adminEmail)
-                ->subject("Support Request from {$data['name']}")
-                ->replyTo($data['email'], $data['name']);
-        });
+        // 2. Queue the email. The user doesn't wait for SMTP.
+        Mail::to(config('mail.from.address'))->queue(new SupportTicketMail($ticket));
     }
 }

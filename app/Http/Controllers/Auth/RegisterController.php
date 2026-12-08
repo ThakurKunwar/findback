@@ -21,6 +21,15 @@ final class RegisterController extends Controller
 
     public function store(RegisterRequest $request, RegisterUser $register): RedirectResponse
     {
+
+        // THE TRAP SPRINGS
+        if ($request->filled('website')) {
+            // Pretend it worked. Give the bot a fake success response.
+            // The bot thinks it registered successfully and moves on.
+            // NO user is created in the database.
+            return redirect()->route('home')->with('status', 'Welcome to FindBack!');
+        }
+
         $user = $register(RegisterData::fromValidated($request->validated()));
 
         Auth::login($user);

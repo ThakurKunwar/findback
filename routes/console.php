@@ -11,3 +11,5 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('reports:expire')->daily()->onOneServer();
+
+Schedule::command('support:prune')->daily();
