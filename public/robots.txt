@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /admin
+Disallow: /claims
+Disallow: /my/
+Disallow: /notifications
+Disallow: /profile
+Disallow: /media/
+
+# Add after deployment:
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml

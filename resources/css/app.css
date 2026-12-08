@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/*
+ * FindBack design tokens.
+ *
+ * Page      #F4EFE7   warm paper
+ * Card      #FAF7F1
+ * Ink       #171916   text
+ * Forest    #18231B   primary buttons (text on it: paper)
+ * Line      #DED6C9   borders
+ * Sage      #A8B77C   highlights
+ *
+ * Everything else is a tint of these, kept to the minimum. Text pairs were
+ * chosen for WCAG AA (4.5:1): ink on paper 15:1, ink-soft on paper 7:1,
+ * ink-mute on paper 5:1, forest on paper 14:1.
+ */
+@theme {
+    --font-sans:
+        "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+        Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+
+    --color-paper: #f4efe7;
+    --color-card: #faf7f1;
+    --color-ink: #171916;
+    --color-ink-soft: #4a4e47;
+    --color-ink-mute: #62665d;
+    --color-line: #ded6c9;
+    --color-line-soft: #eae4d9;
+    --color-forest: #18231b;
+    --color-forest-hover: #2a392d;
+    --color-sage: #a8b77c;
+    --color-sage-soft: #e6ebd3;
+    --color-sage-deep: #3e4c22;
+    --color-clay: #8e4222;
+    --color-clay-soft: #f1ddd2;
+    --color-clay-deep: #7a3a1e;
+    --color-amber-soft: #f2e6bf;
+    --color-amber-deep: #6b5313;
+    --color-danger: #a83325;
+    --color-danger-soft: #f1d6d0;
+    --color-danger-deep: #8a2b1f;
+
+    --shadow-card: 0 1px 0 rgb(23 25 22 / 0.03);
+    --shadow-lift: 0 12px 28px -14px rgb(23 25 22 / 0.25);
+    --shadow-pop: 0 14px 40px -12px rgb(23 25 22 / 0.28);
+
+    --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+    @keyframes rise {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-paper font-sans text-[15px] leading-relaxed text-ink antialiased;
+        font-feature-settings: "cv11";
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply tracking-tight text-ink;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-forest;
+    }
+
+    ::selection {
+        @apply bg-sage text-forest;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+@layer components {
+    .input {
+        @apply block h-11 w-full rounded-xl border border-line bg-card px-3.5 text-[15px] text-ink transition placeholder:text-ink-mute focus:border-forest focus:outline-none focus:ring-4 focus:ring-sage/40 disabled:bg-paper disabled:text-ink-mute;
+    }
+
+    .textarea {
+        @apply block w-full rounded-xl border border-line bg-card px-3.5 py-2.5 text-[15px] text-ink transition placeholder:text-ink-mute focus:border-forest focus:outline-none focus:ring-4 focus:ring-sage/40;
+    }
+
+    .select {
+        @apply block h-11 w-full appearance-none rounded-xl border border-line bg-card py-0 pl-3.5 pr-10 text-[15px] text-ink transition focus:border-forest focus:outline-none focus:ring-4 focus:ring-sage/40;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.8' stroke='%2362665d'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m19.5 8.25-7.5 7.5-7.5-7.5'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1.1rem;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-ink;
+    }
+
+    .hint {
+        @apply mt-1.5 text-xs text-ink-mute;
+    }
+
+    .error-text {
+        @apply mt-1.5 flex items-center gap-1 text-xs font-medium text-danger-deep;
+    }
+
+    /* The one highlighted word in a headline. */
+    .hl {
+        background: linear-gradient(
+            transparent 58%,
+            var(--color-sage) 58%,
+            var(--color-sage) 92%,
+            transparent 92%
+        );
+        padding: 0 0.12em;
+        margin: 0 -0.12em;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+    }
+
+    .menu-item {
+        @apply flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-ink hover:bg-paper;
+    }
+
+    .th {
+        @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-ink-mute;
+    }
+
+    .td {
+        @apply px-4 py-3 align-top text-sm;
+    }
+}
+
+@layer utilities {
+    /* Hides the scrollbar but keeps the element swipeable/scrollable */
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+}

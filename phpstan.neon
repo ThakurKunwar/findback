@@ -1,0 +1,12 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    # Start at 5 and raise it as the baseline is cleaned. New domain code
+    # should be written to pass a higher level than the legacy skeleton.
+    level: 5
+    paths:
+        - app
+    treatPhpDocTypesAsCertain: false
+    checkOctaneCompatibility: true
+    checkModelProperties: true

@@ -1,0 +1,41 @@
+# Quality gate: formatting, static analysis, tests. Merge requests must be green.
+# The test database must match production. Replace the sqlite lines with a
+# `services:` entry (postgres or mysql) once the database decision is final.
+
+stages:
+  - quality
+  - test
+
+default:
+  image: php:8.4-cli
+  cache:
+    key:
+      files:
+        - composer.lock
+    paths:
+      - vendor/
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq git unzip libsqlite3-dev libzip-dev > /dev/null
+    - docker-php-ext-install pdo_sqlite zip > /dev/null
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+    - composer install --no-interaction --prefer-dist --no-progress
+    - cp .env.example .env
+    - php artisan key:generate
+
+pint:
+  stage: quality
+  script:
+    - vendor/bin/pint --test
+
+phpstan:
+  stage: quality
+  script:
+    - vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+
+pest:
+  stage: test
+  variables:
+    DB_CONNECTION: sqlite
+    DB_DATABASE: ":memory:"
+  script:
+    - vendor/bin/pest --parallel
