@@ -7,8 +7,8 @@ namespace App\Domain\Matching\Data;
 final readonly class MatchResult
 {
     /**
-     * @param list<string> $reasons Why it matched, in plain words
-     * @param list<string> $conflicts Where the two reports disagree (shown as warnings)
+     * @param  list<string>  $reasons  Why it matched, in plain words
+     * @param  list<string>  $conflicts  Where the two reports disagree (shown as warnings)
      */
     public function __construct(
         public int $score,

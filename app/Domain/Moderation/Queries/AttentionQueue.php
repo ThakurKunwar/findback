@@ -44,7 +44,7 @@ final class AttentionQueue
                     'key' => 'flags',
                     'label' => 'Listings reported by users',
                     'hint' => 'Dismiss the flags or take the listing down.',
-                    'count' => Report::query()->whereHas('flags', fn($q) => $q->whereNull('resolved_at'))->count(),
+                    'count' => Report::query()->whereHas('flags', fn ($q) => $q->whereNull('resolved_at'))->count(),
                     'tone' => 'warn',
                     'url' => route('admin.reports.index', ['filter' => 'flagged']),
                 ],

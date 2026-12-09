@@ -26,7 +26,7 @@ final class PotentialMatchFoundForFinder extends Notification implements ShouldQ
 
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage())
+        return (new MailMessage)
             ->subject('Someone may be looking for the item you found')
             ->line('We found a lost report that looks like the item you found.')
             ->action('Review the possible match', $this->matchesUrl())

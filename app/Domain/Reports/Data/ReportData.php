@@ -9,7 +9,7 @@ use Carbon\CarbonImmutable;
 final readonly class ReportData
 {
     /**
-     * @param list<array{prompt: string, answer: string}> $questions Private verification questions (found reports only)
+     * @param  list<array{prompt: string, answer: string}>  $questions  Private verification questions (found reports only)
      */
     public function __construct(
         public int $categoryId,

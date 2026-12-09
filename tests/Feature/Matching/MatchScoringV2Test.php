@@ -13,8 +13,8 @@ use Illuminate\Support\Facades\Notification;
 
 function matchPair(array $lost = [], array $found = []): array
 {
-    $area = \App\Domain\Catalog\Models\Location::factory()->area()->create();
-    $category = \App\Domain\Catalog\Models\Category::factory()->create();
+    $area = App\Domain\Catalog\Models\Location::factory()->area()->create();
+    $category = App\Domain\Catalog\Models\Category::factory()->create();
 
     $lostReport = Report::factory()->lost()->create(array_merge([
         'category_id' => $category->id, 'location_id' => $area->id,

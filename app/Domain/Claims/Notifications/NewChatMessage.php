@@ -39,7 +39,7 @@ final class NewChatMessage extends Notification implements ShouldQueue
     public function toArray(object $notifiable): array
     {
         return [
-            'title' => 'New message from ' . $this->senderName,
+            'title' => 'New message from '.$this->senderName,
             'body' => $this->preview,
             'url' => route('claims.show', ['claim' => $this->claim]),
             'claim_id' => $this->claim->id,

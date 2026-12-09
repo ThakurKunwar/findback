@@ -76,4 +76,9 @@ final class ReportPolicy
     {
         return $report->isOwnedBy($user);
     }
+
+    public function poster(User $user, Report $report): bool
+    {
+        return $report->isOwnedBy($user) && $report->type === ReportType::Lost;
+    }
 }

@@ -33,7 +33,7 @@ function answersFor(Report $report, string $suffix = ''): ClaimData
     $answers = [];
 
     foreach ($report->questions as $position => $question) {
-        $answers[$question->id] = 'answer ' . ($position + 1) . $suffix;
+        $answers[$question->id] = 'answer '.($position + 1).$suffix;
     }
 
     return new ClaimData($answers, 'It is mine');
@@ -85,8 +85,8 @@ it('cannot claim a lost report or a closed item', function (): void {
     $lost = Report::factory()->lost()->create();
     $closed = Report::factory()->found()->status(ReportStatus::Closed)->create();
 
-    expect(fn() => app(SubmitClaim::class)(User::factory()->create(), $lost, new ClaimData([])))->toThrow(BusinessRule::class)
-        ->and(fn() => app(SubmitClaim::class)(User::factory()->create(), $closed, new ClaimData([])))->toThrow(BusinessRule::class);
+    expect(fn () => app(SubmitClaim::class)(User::factory()->create(), $lost, new ClaimData([])))->toThrow(BusinessRule::class)
+        ->and(fn () => app(SubmitClaim::class)(User::factory()->create(), $closed, new ClaimData([])))->toThrow(BusinessRule::class);
 });
 
 it('pauses a claimant after too many recent rejections', function (): void {
@@ -139,7 +139,7 @@ it('completes the handover only with the right code', function (): void {
     $code = $claim->handover_code;
     $wrong = $code === '000000' ? '111111' : '000000';
 
-    expect(fn() => app(CompleteHandover::class)($finder, $claim->fresh(), $wrong))->toThrow(BusinessRule::class);
+    expect(fn () => app(CompleteHandover::class)($finder, $claim->fresh(), $wrong))->toThrow(BusinessRule::class);
     expect($claim->fresh()->handover_attempts)->toBe(1)
         ->and($report->fresh()->status)->toBe(ReportStatus::ClaimInProgress);
 
@@ -157,11 +157,11 @@ it('locks the handover after too many wrong codes', function (): void {
     $wrong = $claim->handover_code === '000000' ? '111111' : '000000';
 
     foreach (range(1, 5) as $ignored) {
-        expect(fn() => app(CompleteHandover::class)($finder, $claim->fresh(), $wrong))->toThrow(BusinessRule::class);
+        expect(fn () => app(CompleteHandover::class)($finder, $claim->fresh(), $wrong))->toThrow(BusinessRule::class);
     }
 
     // Even the right code no longer works.
-    expect(fn() => app(CompleteHandover::class)($finder, $claim->fresh(), (string) $claim->handover_code))
+    expect(fn () => app(CompleteHandover::class)($finder, $claim->fresh(), (string) $claim->handover_code))
         ->toThrow(BusinessRule::class, 'Too many');
 });
 

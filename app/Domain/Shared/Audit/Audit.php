@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 final class Audit
 {
     /**
-     * @param array<string, scalar|null> $meta
+     * @param  array<string, scalar|null>  $meta
      */
     public function record(string $action, ?Model $subject = null, ?Model $actor = null, array $meta = []): void
     {

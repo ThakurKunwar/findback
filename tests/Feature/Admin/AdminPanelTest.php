@@ -60,7 +60,7 @@ it('lets a moderator take a report down and restore it', function (): void {
     $report = Report::factory()->create();
     $moderator = User::factory()->moderator()->create();
 
-    $this->actingAs($moderator)->post(route('admin.reports.hide', $report));
+    $this->actingAs($moderator)->post(route('admin.reports.hide', $report), ['reason' => 'Spam']);
     expect($report->fresh()->status)->toBe(ReportStatus::Rejected);
 
     $this->actingAs($moderator)->post(route('admin.reports.restore', $report));
@@ -86,7 +86,7 @@ it('signs out a suspended person on their next request', function (): void {
     $person = User::factory()->create();
     $person->forceFill(['suspended_at' => now(), 'suspension_reason' => 'Spam'])->save();
 
-    $this->actingAs($person)->get('/my/reports')->assertRedirect(route('login'));
+    $this->actingAs($person)->get('/my/reports')->assertRedirect(route('suspended'));
 });
 
 it('protects admins from being suspended and from changing their own role', function (): void {
@@ -101,7 +101,7 @@ it('protects admins from being suspended and from changing their own role', func
 
 it('saves settings within limits and uses them', function (): void {
     $admin = User::factory()->admin()->create();
-    $payload = collect(Settings::DEFINITIONS)->mapWithKeys(fn($d, $key) => [str_replace('.', '_', $key) => app(Settings::class)->int($key)])->all();
+    $payload = collect(Settings::DEFINITIONS)->mapWithKeys(fn ($d, $key) => [str_replace('.', '_', $key) => app(Settings::class)->int($key)])->all();
     $payload['matching_threshold'] = 55;
 
     $this->actingAs($admin)->put('/admin/settings', $payload)->assertRedirect();
@@ -114,7 +114,7 @@ it('saves settings within limits and uses them', function (): void {
 
 it('rejects settings where high risk starts below medium', function (): void {
     $admin = User::factory()->admin()->create();
-    $payload = collect(Settings::DEFINITIONS)->mapWithKeys(fn($d, $key) => [str_replace('.', '_', $key) => app(Settings::class)->int($key)])->all();
+    $payload = collect(Settings::DEFINITIONS)->mapWithKeys(fn ($d, $key) => [str_replace('.', '_', $key) => app(Settings::class)->int($key)])->all();
     $payload['claims_risk_medium_from'] = 80;
     $payload['claims_risk_high_from'] = 40;
 
@@ -123,7 +123,7 @@ it('rejects settings where high risk starts below medium', function (): void {
 
 it('clears the unread badge once notifications are opened', function (): void {
     $user = User::factory()->create();
-    $user->notifications()->create(['id' => (string) \Illuminate\Support\Str::uuid(), 'type' => 'App\\Domain\\Claims\\Notifications\\ClaimReceived', 'data' => ['title' => 'New claim', 'body' => 'Review it', 'url' => '/'], 'read_at' => null]);
+    $user->notifications()->create(['id' => (string) Illuminate\Support\Str::uuid(), 'type' => 'App\\Domain\\Claims\\Notifications\\ClaimReceived', 'data' => ['title' => 'New claim', 'body' => 'Review it', 'url' => '/'], 'read_at' => null]);
 
     expect($user->unreadNotifications()->count())->toBe(1);
 

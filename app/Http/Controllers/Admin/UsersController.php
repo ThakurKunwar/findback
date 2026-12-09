@@ -25,11 +25,11 @@ final class UsersController extends Controller
         $users = User::query()
             ->withCount(['reports', 'claims'])
             ->when($search !== '', function ($q) use ($search): void {
-                $like = '%' . addcslashes($search, '%_\\') . '%';
-                $q->where(fn($w) => $w->where('name', 'like', $like)->orWhere('email', 'like', $like));
+                $like = '%'.addcslashes($search, '%_\\').'%';
+                $q->where(fn ($w) => $w->where('name', 'like', $like)->orWhere('email', 'like', $like));
             })
-            ->when($role, fn($q) => $q->where('role', $role->value))
-            ->when($onlySuspended, fn($q) => $q->whereNotNull('suspended_at'))
+            ->when($role, fn ($q) => $q->where('role', $role->value))
+            ->when($onlySuspended, fn ($q) => $q->whereNotNull('suspended_at'))
             ->latest('id')
             ->paginate(20)
             ->withQueryString();

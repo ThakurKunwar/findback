@@ -31,7 +31,7 @@ it('lets a moderator remove a flagged report and resolves its flags', function (
     ReportFlag::query()->create(['report_id' => $report->id, 'user_id' => User::factory()->create()->id, 'reason' => FlagReason::Spam]);
     $moderator = User::factory()->moderator()->create();
 
-    $this->actingAs($moderator)->post(route('admin.reports.hide', $report))->assertRedirect();
+    $this->actingAs($moderator)->post(route('admin.reports.hide', $report), ['reason' => 'Spam'])->assertRedirect();
 
     expect($report->fresh()->status)->toBe(ReportStatus::Rejected)
         ->and(ReportFlag::query()->whereNull('resolved_at')->count())->toBe(0)

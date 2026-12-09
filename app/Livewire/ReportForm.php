@@ -121,7 +121,7 @@ final class ReportForm extends Component
     public function updatedPhotos(): void
     {
         $this->validate([
-            'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:' . config()->integer('findback.reports.max_photo_kilobytes')],
+            'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:'.config()->integer('findback.reports.max_photo_kilobytes')],
         ]);
     }
 
@@ -166,7 +166,7 @@ final class ReportForm extends Component
             $attach($report, array_values($this->photos));
         } catch (DomainRuleViolation $violation) {
             // The report exists; only the photos failed. Send them to fix it.
-            session()->flash('status', 'Saved, but: ' . $violation->getMessage());
+            session()->flash('status', 'Saved, but: '.$violation->getMessage());
             $this->redirect(route('reports.edit', $report));
 
             return;
@@ -193,12 +193,12 @@ final class ReportForm extends Component
             'brand' => ['nullable', 'string', 'max:80'],
             'locationHint' => ['nullable', 'string', 'max:160'],
             'occurredOn' => ['required', 'date', 'before_or_equal:today'],
-            'photos' => ['array', 'max:' . $remaining],
-            'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:' . config()->integer('findback.reports.max_photo_kilobytes')],
+            'photos' => ['array', 'max:'.$remaining],
+            'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:'.config()->integer('findback.reports.max_photo_kilobytes')],
         ];
 
         if ($this->isFound() && ! $this->isEditing()) {
-            $rules['questions'] = ['required', 'array', 'min:' . config()->integer('findback.verification.min_questions'), 'max:' . config()->integer('findback.verification.max_questions')];
+            $rules['questions'] = ['required', 'array', 'min:'.config()->integer('findback.verification.min_questions'), 'max:'.config()->integer('findback.verification.max_questions')];
             $rules['questions.*.prompt'] = ['required', 'string', 'min:5', 'max:160'];
             $rules['questions.*.answer'] = ['required', 'string', 'min:1', 'max:300'];
         }
@@ -218,7 +218,7 @@ final class ReportForm extends Component
     {
         return view('livewire.report-form', [
             'categories' => Category::query()->active()->get(),
-            'cities' => Location::query()->whereNull('parent_id')->with(['children' => fn($q) => $q->orderBy('name')])->orderBy('name')->get(),
+            'cities' => Location::query()->whereNull('parent_id')->with(['children' => fn ($q) => $q->orderBy('name')])->orderBy('name')->get(),
             'existingPhotos' => $this->report instanceof Report ? $this->report->media()->get() : collect(),
         ]);
     }

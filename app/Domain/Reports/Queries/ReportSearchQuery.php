@@ -46,11 +46,11 @@ final readonly class ReportSearchQuery
         }
 
         if ($this->filters->from !== null) {
-            $query->whereDate('occurred_on', '>=', $this->filters->from->toDateString());
+            $query->where('occurred_on', '>=', $this->filters->from->toDateString());
         }
 
         if ($this->filters->to !== null) {
-            $query->whereDate('occurred_on', '<=', $this->filters->to->toDateString());
+            $query->where('occurred_on', '<=', $this->filters->to->toDateString());
         }
 
         if ($this->filters->search !== '') {
@@ -61,7 +61,7 @@ final readonly class ReportSearchQuery
     }
 
     /**
-     * @param Builder<Report> $query
+     * @param  Builder<Report>  $query
      */
     private function applySearch(Builder $query, string $term): void
     {

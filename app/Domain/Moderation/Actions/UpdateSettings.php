@@ -15,7 +15,7 @@ final readonly class UpdateSettings
     public function __construct(private Settings $settings, private Audit $audit) {}
 
     /**
-     * @param array<string, int> $values
+     * @param  array<string, int>  $values
      */
     public function __invoke(User $admin, array $values): void
     {

@@ -39,7 +39,7 @@ class Category extends Model
     }
 
     /**
-     * @param Builder<Category> $query
+     * @param  Builder<Category>  $query
      */
     public function scopeActive(Builder $query): void
     {

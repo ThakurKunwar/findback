@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Shared\Settings;
 
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
 /**
@@ -47,7 +48,7 @@ final class Settings
         $value = max($definition['min'], min($definition['max'], $value));
 
         Setting::query()->updateOrCreate(['key' => $key], ['value' => (string) $value]);
-        Cache::forget(self::CACHE_KEY);
+        DB::afterCommit(static fn () => Cache::forget(self::CACHE_KEY));
     }
 
     /**

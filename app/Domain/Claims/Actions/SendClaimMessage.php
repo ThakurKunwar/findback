@@ -17,7 +17,9 @@ use Illuminate\Support\Str;
 final class SendClaimMessage
 {
     private const PER_MINUTE = 20;
+
     private const MAX_LENGTH = 1000;
+
     private const PREVIEW_LENGTH = 80;
 
     public function __invoke(User $sender, Claim $claim, string $body): ClaimMessage
@@ -30,7 +32,7 @@ final class SendClaimMessage
 
         if (mb_strlen($clean) > self::MAX_LENGTH) {
             throw BusinessRule::because(
-                'Messages must be ' . self::MAX_LENGTH . ' characters or fewer.',
+                'Messages must be '.self::MAX_LENGTH.' characters or fewer.',
             );
         }
 
@@ -76,7 +78,7 @@ final class SendClaimMessage
             }
 
             $preview = Str::limit($body, self::PREVIEW_LENGTH);
-            $title = 'New message from ' . Str::before($sender->name, ' ');
+            $title = 'New message from '.Str::before($sender->name, ' ');
 
             $existing = $recipient->unreadNotifications()
                 ->where('type', NewChatMessage::class)

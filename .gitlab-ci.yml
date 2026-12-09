@@ -1,6 +1,4 @@
-# Quality gate: formatting, static analysis, tests. Merge requests must be green.
-# The test database must match production. Replace the sqlite lines with a
-# `services:` entry (postgres or mysql) once the database decision is final.
+# Quality gate: formatting, static analysis, tests (on MySQL, same as production).
 
 stages:
   - quality
@@ -15,8 +13,9 @@ default:
     paths:
       - vendor/
   before_script:
-    - apt-get update -qq && apt-get install -y -qq git unzip libsqlite3-dev libzip-dev > /dev/null
-    - docker-php-ext-install pdo_sqlite zip > /dev/null
+    - apt-get update -qq && apt-get install -y -qq git unzip libzip-dev libpng-dev libjpeg-dev libwebp-dev > /dev/null
+    - docker-php-ext-configure gd --with-jpeg --with-webp > /dev/null
+    - docker-php-ext-install pdo_mysql zip gd exif > /dev/null
     - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
     - composer install --no-interaction --prefer-dist --no-progress
     - cp .env.example .env
@@ -34,8 +33,17 @@ phpstan:
 
 pest:
   stage: test
+  services:
+    - name: mysql:8.4
+      alias: mysql
   variables:
-    DB_CONNECTION: sqlite
-    DB_DATABASE: ":memory:"
+    MYSQL_DATABASE: findback_test
+    MYSQL_ROOT_PASSWORD: secret
+    DB_CONNECTION: mysql
+    DB_HOST: mysql
+    DB_PORT: "3306"
+    DB_DATABASE: findback_test
+    DB_USERNAME: root
+    DB_PASSWORD: password
   script:
     - vendor/bin/pest --parallel
