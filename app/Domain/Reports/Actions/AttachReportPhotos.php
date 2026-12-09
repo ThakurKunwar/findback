@@ -22,7 +22,7 @@ final readonly class AttachReportPhotos
     public function __construct(private ImageSanitizer $sanitizer) {}
 
     /**
-     * @param list<UploadedFile> $files
+     * @param  list<UploadedFile>  $files
      */
     public function __invoke(Report $report, array $files): void
     {

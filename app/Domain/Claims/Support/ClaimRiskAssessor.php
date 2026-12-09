@@ -28,8 +28,8 @@ final readonly class ClaimRiskAssessor
     public function __construct(private Settings $settings) {}
 
     /**
-     * @param list<array{text: string, similarity: int}> $answers
-     * @param int|null $matchScore Best score between this item and a lost report owned by the claimant
+     * @param  list<array{text: string, similarity: int}>  $answers
+     * @param  int|null  $matchScore  Best score between this item and a lost report owned by the claimant
      */
     public function assess(User $claimant, array $answers, ?string $message, ?int $matchScore): ClaimRisk
     {

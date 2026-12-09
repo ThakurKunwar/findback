@@ -27,12 +27,12 @@ final class ReportsController extends Controller
 
         $reports = Report::query()
             ->with(['owner', 'category', 'location.parent'])
-            ->withCount(['flags as open_flags_count' => fn($f) => $f->whereNull('resolved_at')])
-            ->when($status, fn($q) => $q->where('status', $status->value))
-            ->when($type, fn($q) => $q->where('type', $type->value))
-            ->when($filter === 'flagged', fn($q) => $q->whereHas('flags', fn($f) => $f->whereNull('resolved_at')))
-            ->when($filter === 'review', fn($q) => $q->where('needs_review', true))
-            ->when($search !== '', fn($q) => $q->where('title', 'like', '%' . addcslashes($search, '%_\\') . '%'))
+            ->withCount(['flags as open_flags_count' => fn ($f) => $f->whereNull('resolved_at')])
+            ->when($status, fn ($q) => $q->where('status', $status->value))
+            ->when($type, fn ($q) => $q->where('type', $type->value))
+            ->when($filter === 'flagged', fn ($q) => $q->whereHas('flags', fn ($f) => $f->whereNull('resolved_at')))
+            ->when($filter === 'review', fn ($q) => $q->where('needs_review', true))
+            ->when($search !== '', fn ($q) => $q->where('title', 'like', '%'.addcslashes($search, '%_\\').'%'))
             ->latest('id')
             ->paginate(20)
             ->withQueryString();

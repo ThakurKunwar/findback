@@ -29,6 +29,7 @@ final class ClaimPolicy
     {
         return $this->isParticipant($user, $claim);
     }
+
     /**
      * Can the user send a new message? Only while the claim is approved —
      * once the handover completes, the chat becomes read-only.

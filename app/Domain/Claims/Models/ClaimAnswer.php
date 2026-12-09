@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Domain\Claims\Models;
 
 use App\Domain\Reports\Models\VerificationQuestion;
-use App\Domain\Shared\Casts\PlainText;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 

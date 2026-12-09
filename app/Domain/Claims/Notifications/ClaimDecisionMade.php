@@ -27,14 +27,14 @@ final class ClaimDecisionMade extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        $mail = (new MailMessage())->subject($this->title());
+        $mail = (new MailMessage)->subject($this->title());
 
         return $this->approved
             ? $mail->line('You can now message the finder and arrange the handover.')
-            ->line('Show your handover code in person when you collect the item.')
-            ->action('Open your claim', route('claims.show', ['claim' => $this->claim]))
+                ->line('Show your handover code in person when you collect the item.')
+                ->action('Open your claim', route('claims.show', ['claim' => $this->claim]))
             : $mail->line('The finder could not confirm that this item is yours.')
-            ->action('View claim', route('claims.show', ['claim' => $this->claim]));
+                ->action('View claim', route('claims.show', ['claim' => $this->claim]));
     }
 
     /**

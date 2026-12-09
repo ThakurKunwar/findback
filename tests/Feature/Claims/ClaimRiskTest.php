@@ -13,7 +13,7 @@ use App\Domain\Reports\Models\Report;
 use App\Domain\Shared\Exceptions\BusinessRule;
 use Illuminate\Support\Facades\Notification;
 
-function claimOn(Report $report, User $claimant, string $wrong = ''): \App\Domain\Claims\Models\Claim
+function claimOn(Report $report, User $claimant, string $wrong = ''): App\Domain\Claims\Models\Claim
 {
     $answers = [];
 

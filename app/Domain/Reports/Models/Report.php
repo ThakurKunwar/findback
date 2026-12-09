@@ -132,7 +132,7 @@ class Report extends Model
     }
 
     /**
-     * @param Builder<Report> $query
+     * @param  Builder<Report>  $query
      */
     public function scopePubliclyVisible(Builder $query): void
     {

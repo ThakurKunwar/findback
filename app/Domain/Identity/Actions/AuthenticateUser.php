@@ -42,7 +42,7 @@ final class AuthenticateUser
             $reason = $user->suspension_reason ?? 'Violation of community guidelines.';
 
             throw ValidationException::withMessages([
-                'email' => "This account is suspended. Reason: {$reason}"
+                'email' => "This account is suspended. Reason: {$reason}",
             ]);
         }
 
@@ -52,6 +52,6 @@ final class AuthenticateUser
 
     private function throttleKey(Request $request, string $email): string
     {
-        return Str::transliterate(Str::lower($email) . '|' . $request->ip());
+        return Str::transliterate(Str::lower($email).'|'.$request->ip());
     }
 }

@@ -26,7 +26,7 @@ final class HandoverCompletedNotice extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage())
+        return (new MailMessage)
             ->subject('Item returned. Thank you!')
             ->line('The handover was confirmed and the case is closed.')
             ->action('View details', route('claims.show', ['claim' => $this->claim]));

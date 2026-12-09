@@ -22,10 +22,10 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ReportMatchController;
+use App\Http\Controllers\SupportController;
 use App\Livewire\ReportBrowser;
 use App\Livewire\ReportForm;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\SupportController;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/reports', ReportBrowser::class)->name('reports.index');
@@ -113,8 +113,8 @@ Route::middleware(['auth', 'verified', 'active', 'can:access-admin'])->prefix('a
     Route::get('/users', [UsersController::class, 'index'])->name('users.index');
     Route::get('/activity', [ActivityController::class, 'index'])->name('activity.index');
 
-    Route::get('/support', [\App\Http\Controllers\Admin\SupportController::class, 'index'])->name('support.index');
-    Route::put('/support/{ticket}', [\App\Http\Controllers\Admin\SupportController::class, 'update'])->name('support.update');
+    Route::get('/support', [App\Http\Controllers\Admin\SupportController::class, 'index'])->name('support.index');
+    Route::put('/support/{ticket}', [App\Http\Controllers\Admin\SupportController::class, 'update'])->name('support.update');
 
     // Administrators only
     Route::middleware('can:manage-settings')->group(function (): void {

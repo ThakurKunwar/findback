@@ -11,15 +11,15 @@ use App\Domain\Claims\Models\Claim;
 use App\Domain\Claims\Models\ClaimAnswer;
 use App\Domain\Claims\Support\AnswerSimilarity;
 use App\Domain\Claims\Support\ClaimRiskAssessor;
-use App\Domain\Matching\Models\ReportMatch;
-use App\Domain\Shared\Settings\Settings;
 use App\Domain\Identity\Models\User;
+use App\Domain\Matching\Models\ReportMatch;
 use App\Domain\Reports\Enums\ReportStatus;
 use App\Domain\Reports\Enums\ReportType;
 use App\Domain\Reports\Models\Report;
 use App\Domain\Shared\Audit\Audit;
 use App\Domain\Shared\Casts\PlainText;
 use App\Domain\Shared\Exceptions\BusinessRule;
+use App\Domain\Shared\Settings\Settings;
 use Illuminate\Support\Facades\DB;
 
 /**

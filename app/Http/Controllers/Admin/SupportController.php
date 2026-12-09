@@ -15,6 +15,7 @@ final class SupportController extends Controller
     public function index(): View
     {
         $tickets = SupportTicket::with('user')->latest()->paginate(20);
+
         return view('admin.support.index', compact('tickets'));
     }
 

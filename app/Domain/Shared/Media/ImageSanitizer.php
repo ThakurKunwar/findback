@@ -32,7 +32,7 @@ final class ImageSanitizer
         // 1. Check dimensions BEFORE allocating memory
         $sizeInfo = @getimagesize($path);
         if ($sizeInfo === false) {
-            throw new InvalidImage();
+            throw new InvalidImage;
         }
 
         // 2. Reject absurdly large images (e.g., anything over 8000x8000)
@@ -43,13 +43,13 @@ final class ImageSanitizer
         $raw = file_get_contents($path);
 
         if ($raw === false || $raw === '') {
-            throw new InvalidImage();
+            throw new InvalidImage;
         }
 
         $source = @imagecreatefromstring($raw);
 
         if (! $source instanceof GdImage) {
-            throw new InvalidImage();
+            throw new InvalidImage;
         }
 
         $source = $this->applyOrientation($source, (string) $path);
@@ -69,7 +69,7 @@ final class ImageSanitizer
         $contents = (string) ob_get_clean();
 
         if ($contents === '') {
-            throw new InvalidImage();
+            throw new InvalidImage;
         }
 
         return ['contents' => $contents, 'width' => $newWidth, 'height' => $newHeight];

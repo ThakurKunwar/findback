@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Domain\Claims\Models\Claim;
 use App\Domain\Claims\Enums\ClaimStatus;
+use App\Domain\Claims\Models\Claim;
 use App\Domain\Reports\Actions\CloseReport;
 use App\Domain\Reports\Actions\FlagReport;
 use App\Domain\Reports\Actions\RenewReport;
@@ -39,7 +39,7 @@ final class ReportController extends Controller
             ->first();
 
         // 2. Can they claim? Only if they are logged in, DON'T already have a claim, and the Gate allows it.
-        $canClaim = $user !== null && !$myClaim && Gate::forUser($user)->allows('claim', $report);
+        $canClaim = $user !== null && ! $myClaim && Gate::forUser($user)->allows('claim', $report);
 
         return view('reports.show', [
             'report' => $report,
@@ -69,7 +69,7 @@ final class ReportController extends Controller
         $reports = Report::query()
             ->where('user_id', $request->user()->id)
             ->with(['category', 'location.parent', 'media'])
-            ->withCount(['claims as active_claims_count' => fn($q) => $q->whereIn('status', [ClaimStatus::Pending->value, ClaimStatus::Approved->value])])
+            ->withCount(['claims as active_claims_count' => fn ($q) => $q->whereIn('status', [ClaimStatus::Pending->value, ClaimStatus::Approved->value])])
             ->latest('id')
             ->paginate(15);
 
@@ -91,7 +91,7 @@ final class ReportController extends Controller
 
         $renew($request->user(), $report);
 
-        return back()->with('status', 'Report renewed. It will stay visible for another ' . config('findback.reports.expires_after_days') . ' days.');
+        return back()->with('status', 'Report renewed. It will stay visible for another '.config('findback.reports.expires_after_days').' days.');
     }
 
     public function flag(FlagReportRequest $request, Report $report, FlagReport $flag): RedirectResponse

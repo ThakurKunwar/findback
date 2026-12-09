@@ -83,7 +83,7 @@ final class UpdateProfileRequest extends FormRequest
                     $validator->errors()->add(
                         'email',
                         "You can change your email once every {$cooldownDays} days. "
-                            . "{$daysLeft} " . Str::plural('day', $daysLeft) . ' remaining.',
+                            ."{$daysLeft} ".Str::plural('day', $daysLeft).' remaining.',
                     );
                 }
             },

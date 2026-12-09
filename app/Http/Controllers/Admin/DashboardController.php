@@ -31,7 +31,7 @@ final class DashboardController extends Controller
                 ['People', User::query()->count()],
                 ['Live reports', Report::query()->publiclyVisible()->count()],
                 ['Pending claims', Claim::query()->where('status', ClaimStatus::Pending->value)->count()],
-                ['Return rate', $rate . '%'],
+                ['Return rate', $rate.'%'],
             ],
             'logs' => $logs,
             'actors' => User::query()->whereIn('id', $logs->pluck('actor_id')->filter())->pluck('name', 'id'),

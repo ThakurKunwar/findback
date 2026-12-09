@@ -18,13 +18,13 @@ final class HomeController extends Controller
 
         $latest = Report::query()
             ->publiclyVisible()
-            ->when($user, fn($q) => $q->where('user_id', '!=', $user->id))
+            ->when($user, fn ($q) => $q->where('user_id', '!=', $user->id))
             ->with(['category', 'location.parent', 'media'])
             ->latest('published_at')->latest('id')->limit(6)->get();
 
         $myLatest = $user
             ? Report::query()->publiclyVisible()->where('user_id', $user->id)
-            ->with(['category', 'location.parent', 'media'])->latest('id')->limit(5)->get()
+                ->with(['category', 'location.parent', 'media'])->latest('id')->limit(5)->get()
             : collect();
 
         // We only look at the last 100 posts to see what is hot RIGHT NOW.
@@ -35,15 +35,15 @@ final class HomeController extends Controller
 
         // Find which categories those IDs belong to
         $trendingLost = Category::query()
-            ->whereHas('reports', fn($q) => $q->whereIn('id', $recentLostIds))
-            ->withCount(['reports as recent_count' => fn($q) => $q->whereIn('id', $recentLostIds)])
+            ->whereHas('reports', fn ($q) => $q->whereIn('id', $recentLostIds))
+            ->withCount(['reports as recent_count' => fn ($q) => $q->whereIn('id', $recentLostIds)])
             ->orderByDesc('recent_count')
             ->limit(3)
             ->get();
 
         $trendingFound = Category::query()
-            ->whereHas('reports', fn($q) => $q->whereIn('id', $recentFoundIds))
-            ->withCount(['reports as recent_count' => fn($q) => $q->whereIn('id', $recentFoundIds)])
+            ->whereHas('reports', fn ($q) => $q->whereIn('id', $recentFoundIds))
+            ->withCount(['reports as recent_count' => fn ($q) => $q->whereIn('id', $recentFoundIds)])
             ->orderByDesc('recent_count')
             ->limit(3)
             ->get();

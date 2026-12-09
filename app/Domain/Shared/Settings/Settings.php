@@ -38,7 +38,7 @@ final class Settings
     {
         $stored = $this->stored()[$key] ?? null;
 
-        return $stored !== null ? (int) $stored : config()->integer('findback.' . $key);
+        return $stored !== null ? (int) $stored : config()->integer('findback.'.$key);
     }
 
     public function set(string $key, int $value): void
@@ -48,7 +48,7 @@ final class Settings
         $value = max($definition['min'], min($definition['max'], $value));
 
         Setting::query()->updateOrCreate(['key' => $key], ['value' => (string) $value]);
-        DB::afterCommit(static fn() => Cache::forget(self::CACHE_KEY));
+        DB::afterCommit(static fn () => Cache::forget(self::CACHE_KEY));
     }
 
     /**
@@ -71,7 +71,7 @@ final class Settings
     private function stored(): array
     {
         /** @var array<string, string> $stored */
-        $stored = Cache::rememberForever(self::CACHE_KEY, static fn(): array => Setting::query()->pluck('value', 'key')->all());
+        $stored = Cache::rememberForever(self::CACHE_KEY, static fn (): array => Setting::query()->pluck('value', 'key')->all());
 
         return $stored;
     }

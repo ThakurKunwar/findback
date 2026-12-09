@@ -28,17 +28,17 @@ final class ReportMatchController extends Controller
             // If I found something, find matches where my report is the FOUND one.
             ->when(
                 $isLost,
-                fn($q) => $q->where('lost_report_id', $report->id),
-                fn($q) => $q->where('found_report_id', $report->id)
+                fn ($q) => $q->where('lost_report_id', $report->id),
+                fn ($q) => $q->where('found_report_id', $report->id)
             )
             ->where('status', MatchStatus::Suggested->value)
             // Ensure the *other* report is publicly visible
-            ->whereHas($isLost ? 'found' : 'lost', fn($q) => $q->publiclyVisible())
+            ->whereHas($isLost ? 'found' : 'lost', fn ($q) => $q->publiclyVisible())
             // Eager load the *other* report's relations
             ->with([
-                ($isLost ? 'found' : 'lost') . '.category',
-                ($isLost ? 'found' : 'lost') . '.location.parent',
-                ($isLost ? 'found' : 'lost') . '.media',
+                ($isLost ? 'found' : 'lost').'.category',
+                ($isLost ? 'found' : 'lost').'.location.parent',
+                ($isLost ? 'found' : 'lost').'.media',
             ])
             ->orderByDesc('score')
             ->get();

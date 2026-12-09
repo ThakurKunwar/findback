@@ -38,16 +38,16 @@ class UserFactory extends Factory
 
     public function unverified(): static
     {
-        return $this->state(fn(): array => ['email_verified_at' => null]);
+        return $this->state(fn (): array => ['email_verified_at' => null]);
     }
 
     public function moderator(): static
     {
-        return $this->state(fn(): array => ['role' => UserRole::Moderator]);
+        return $this->state(fn (): array => ['role' => UserRole::Moderator]);
     }
 
     public function admin(): static
     {
-        return $this->state(fn(): array => ['role' => UserRole::Admin]);
+        return $this->state(fn (): array => ['role' => UserRole::Admin]);
     }
 }

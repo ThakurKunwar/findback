@@ -26,7 +26,7 @@ final class PotentialMatchFound extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage())
+        return (new MailMessage)
             ->subject('A found item may be yours')
             ->line('Someone reported an item that looks like the one you lost.')
             ->action('Review possible matches', $this->matchesUrl())

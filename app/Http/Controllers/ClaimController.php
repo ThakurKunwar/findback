@@ -33,7 +33,7 @@ final class ClaimController extends Controller
             ->get();
 
         $onMyFinds = Claim::query()
-            ->whereHas('report', fn($q) => $q->where('user_id', $user->id))
+            ->whereHas('report', fn ($q) => $q->where('user_id', $user->id))
             ->with(['claimant', 'report.category', 'report.location.parent', 'report.media'])
             ->latest('id')
             ->get();

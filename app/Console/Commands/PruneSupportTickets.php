@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Console\Commands;
+declare(strict_types=1);
 
+namespace App\Console\Commands;
 
 use App\Domain\Support\Models\SupportTicket;
 use Illuminate\Console\Command;
@@ -9,6 +10,7 @@ use Illuminate\Console\Command;
 class PruneSupportTickets extends Command
 {
     protected $signature = 'support:prune';
+
     protected $description = 'Delete unresolved guest tickets older than 14 days';
 
     public function handle()

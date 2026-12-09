@@ -61,11 +61,11 @@ final readonly class ReportSearchQuery
     }
 
     /**
-     * @param Builder<Report> $query
+     * @param  Builder<Report>  $query
      */
     private function applySearch(Builder $query, string $term): void
     {
-        $like = '%' . addcslashes($term, '%_\\') . '%';
+        $like = '%'.addcslashes($term, '%_\\').'%';
 
         // FULLTEXT ranks well but ignores very short words; the LIKE branch
         // keeps "key" or "id" searchable and works on every database.

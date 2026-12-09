@@ -27,7 +27,7 @@ final class ClaimReceived extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage())
+        return (new MailMessage)
             ->subject('Someone claimed an item you found')
             ->line('Review their answers to your verification questions and decide.')
             ->action('Review claim', route('claims.show', ['claim' => $this->claim]));
