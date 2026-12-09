@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Domain\Identity\Models\User;
-use Illuminate\Auth\Notifications\VerifyEmail;
+use App\Domain\Identity\Notifications\QueuedVerifyEmail;
 use Illuminate\Support\Facades\Notification;
 
 it('registers a user, normalizes the email and sends a verification link', function (): void {
@@ -22,7 +22,7 @@ it('registers a user, normalizes the email and sends a verification link', funct
         ->and($user->role->value)->toBe('user')
         ->and($user->public_id)->toHaveLength(26);
 
-    Notification::assertSentTo($user, VerifyEmail::class);
+    Notification::assertSentTo($user, QueuedVerifyEmail::class);
     $this->assertAuthenticatedAs($user);
 });
 

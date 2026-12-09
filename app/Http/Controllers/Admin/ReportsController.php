@@ -49,9 +49,9 @@ final class ReportsController extends Controller
     public function hide(Request $request, Report $report, HideReport $hide): RedirectResponse
     {
         // Force the admin to type a reason (we can wire this to an Alpine modal later)
-        $request->validate(['reason' => ['required', 'string', 'max:255']]);
+        $validated = $request->validate(['reason' => ['required', 'string', 'max:255']]);
+        $hide($request->user(), $report, $validated['reason']);
 
-        $hide($request->user(), $report, $request->input('reason'));
         return back()->with('status', 'Report taken down.');
     }
 

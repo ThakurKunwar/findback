@@ -46,11 +46,11 @@ final readonly class ReportSearchQuery
         }
 
         if ($this->filters->from !== null) {
-            $query->whereDate('occurred_on', '>=', $this->filters->from->toDateString());
+            $query->where('occurred_on', '>=', $this->filters->from->toDateString());
         }
 
         if ($this->filters->to !== null) {
-            $query->whereDate('occurred_on', '<=', $this->filters->to->toDateString());
+            $query->where('occurred_on', '<=', $this->filters->to->toDateString());
         }
 
         if ($this->filters->search !== '') {
@@ -65,7 +65,7 @@ final readonly class ReportSearchQuery
      */
     private function applySearch(Builder $query, string $term): void
     {
-        $like = '%'.addcslashes($term, '%_\\').'%';
+        $like = '%' . addcslashes($term, '%_\\') . '%';
 
         // FULLTEXT ranks well but ignores very short words; the LIKE branch
         // keeps "key" or "id" searchable and works on every database.

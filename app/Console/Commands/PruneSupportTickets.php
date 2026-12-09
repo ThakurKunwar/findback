@@ -2,7 +2,8 @@
 
 namespace App\Console\Commands;
 
-use App\Models\SupportTicket;
+
+use App\Domain\Support\Models\SupportTicket;
 use Illuminate\Console\Command;
 
 class PruneSupportTickets extends Command

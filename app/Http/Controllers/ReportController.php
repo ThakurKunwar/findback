@@ -57,7 +57,7 @@ final class ReportController extends Controller
     public function poster(Report $report): View
     {
         // Only the owner of a lost report prints its poster.
-        Gate::authorize('viewMatches', $report);
+        Gate::authorize('poster', $report);
 
         $report->load(['category', 'location.parent', 'media']);
 

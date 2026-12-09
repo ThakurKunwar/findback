@@ -4,18 +4,19 @@ declare(strict_types=1);
 
 namespace App\Domain\Identity\Models;
 
+use App\Domain\Claims\Models\Claim;
 use App\Domain\Identity\Enums\UserRole;
+use App\Domain\Identity\Notifications\QueuedVerifyEmail;
+use App\Domain\Reports\Models\Report;
 use App\Domain\Shared\Casts\PlainText;
 use App\Domain\Shared\Concerns\HasPublicId;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use App\Domain\Claims\Models\Claim;
-use App\Domain\Reports\Models\Report;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property int $id
@@ -79,5 +80,10 @@ class User extends Authenticatable implements MustVerifyEmail
     public function isSuspended(): bool
     {
         return $this->suspended_at !== null;
+    }
+
+    public function sendEmailVerificationNotification(): void
+    {
+        $this->notify(new QueuedVerifyEmail());
     }
 }

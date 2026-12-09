@@ -60,7 +60,7 @@ it('lets a moderator take a report down and restore it', function (): void {
     $report = Report::factory()->create();
     $moderator = User::factory()->moderator()->create();
 
-    $this->actingAs($moderator)->post(route('admin.reports.hide', $report));
+    $this->actingAs($moderator)->post(route('admin.reports.hide', $report), ['reason' => 'Spam']);
     expect($report->fresh()->status)->toBe(ReportStatus::Rejected);
 
     $this->actingAs($moderator)->post(route('admin.reports.restore', $report));
@@ -86,7 +86,7 @@ it('signs out a suspended person on their next request', function (): void {
     $person = User::factory()->create();
     $person->forceFill(['suspended_at' => now(), 'suspension_reason' => 'Spam'])->save();
 
-    $this->actingAs($person)->get('/my/reports')->assertRedirect(route('login'));
+    $this->actingAs($person)->get('/my/reports')->assertRedirect(route('suspended'));
 });
 
 it('protects admins from being suspended and from changing their own role', function (): void {

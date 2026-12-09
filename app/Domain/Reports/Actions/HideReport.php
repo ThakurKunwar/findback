@@ -19,9 +19,9 @@ final readonly class HideReport
 {
     public function __construct(private Audit $audit) {}
 
-    public function __invoke(User $moderator, Report $report): Report
+    public function __invoke(User $moderator, Report $report, string $reason): Report
     {
-        return DB::transaction(function () use ($moderator, $report): Report {
+        return DB::transaction(function () use ($moderator, $report, $reason): Report {
             $report->status->assertCanTransitionTo(ReportStatus::Rejected);
 
             $report->forceFill(['status' => ReportStatus::Rejected, 'closed_at' => now()])->save();
@@ -35,7 +35,7 @@ final readonly class HideReport
                 ->whereIn('status', [ClaimStatus::Pending->value, ClaimStatus::Approved->value])
                 ->update(['status' => ClaimStatus::Superseded->value]);
 
-            $this->audit->record('report.hidden', $report, $moderator);
+            $this->audit->record('report.hidden', $report, $moderator, ['reason' => $reason]);
 
             return $report;
         });
